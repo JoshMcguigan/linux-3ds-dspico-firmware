@@ -77,6 +77,12 @@ static void __time_critical_func(normCmd0Handler)(struct ntr_rom_emu_t* romEmu, 
             break;
         }
 
+        case NTR_CMD_ID_NORMAL_CHANGE_MODE_NO_SCRAMBLE:
+        {
+            ntrc_noPayload(pio); //no data
+            break;
+        }
+
         default:
         {
             ntrc_noPayload(pio);
@@ -108,6 +114,10 @@ static void __time_critical_func(normCmd1Handler)(struct ntr_rom_emu_t* romEmu, 
         u32 twlAreaStart = *(const u16*)&romEmu->romData[ROM_HEADER_TWL_AREA_START_OFFSET] * TWL_AREA_START_STEP_SIZE;
         bf_init(&romEmu->blowfish, (const u32*)&romEmu->romData[twlAreaStart + TWL_P_TABLE_OFFSET],
             (const bf_sboxes_t*)&romEmu->romData[twlAreaStart + TWL_S_BOXES_OFFSET]);
+    }
+    else if ((romEmu->cmd0 >> 24) == NTR_CMD_ID_NORMAL_CHANGE_MODE_NO_SCRAMBLE)
+    {
+        ntrc_setGameNoScrambleMode();
     }
     romEmu->wordIdx = 0; //no normal commands have extra payload to read
 }

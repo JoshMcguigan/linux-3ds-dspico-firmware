@@ -12,12 +12,13 @@ typedef enum
 } NtrCardMode;
 
 // normal mode commands
-#define NTR_CMD_ID_NORMAL_READ_PAGE         0x00 // read unprotected header page
-#define NTR_CMD_ID_NORMAL_CHANGE_MODE_NTR   0x3C // change to secure mode (ntr)
-#define NTR_CMD_ID_NORMAL_CHANGE_MODE_TWL   0x3D // change to secure mode (twl)
-#define NTR_CMD_ID_NORMAL_READ_ID           0x90 // read card id
-#define NTR_CMD_ID_NORMAL_LOAD_TABLE        0x9F // load blowfish table
-#define NTR_CMD_ID_NORMAL_3DS_DETECT        0x71 // 3ds detection
+#define NTR_CMD_ID_NORMAL_READ_PAGE                 0x00 // read unprotected header page
+#define NTR_CMD_ID_NORMAL_CHANGE_MODE_NTR           0x3C // change to secure mode (ntr)
+#define NTR_CMD_ID_NORMAL_CHANGE_MODE_TWL           0x3D // change to secure mode (twl)
+#define NTR_CMD_ID_NORMAL_CHANGE_MODE_NO_SCRAMBLE   0x3E // change to unscrambled game mode
+#define NTR_CMD_ID_NORMAL_READ_ID                   0x90 // read card id
+#define NTR_CMD_ID_NORMAL_LOAD_TABLE                0x9F // load blowfish table
+#define NTR_CMD_ID_NORMAL_3DS_DETECT                0x71 // 3ds detection
 
 // secure mode commands
 #define NTR_CMD_ID_SECURE_READ_ID           0x1 // read card id

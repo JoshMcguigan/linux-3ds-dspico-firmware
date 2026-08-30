@@ -26,6 +26,11 @@ When the cartridge boots, or after a card reset, the cartridge is in normal mode
         <td>Switches to TWL secure mode.</td>
     </tr>
     <tr>
+        <td><code>3E xx xx xx xx xx xx xx</code></td>
+        <td><code>NTR_CMD_ID_NORMAL_CHANGE_MODE_NO_SCRAMBLE</code></td>
+        <td>Switches to unscrambled game mode.</td>
+    </tr>
+    <tr>
         <td><code>71 xx xx xx xx xx xx xx</code></td>
         <td><code>NTR_CMD_ID_NORMAL_3DS_DETECT</code></td>
         <td>Ignored, but used for console type detection.</td>
